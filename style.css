@@ -1,0 +1,669 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  position: relative;
+  overflow: hidden;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  color: white;
+
+  background:
+    radial-gradient(
+      circle at 18% 18%,
+      rgba(63, 206, 255, 0.40),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 82% 20%,
+      rgba(16, 122, 255, 0.28),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #020d1d 0%,
+      #062e5d 42%,
+      #0877b6 100%
+    );
+}
+
+
+/* HOVEDINNHOLD */
+
+.welcome {
+  position: relative;
+  z-index: 10;
+
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4vh 5vw;
+}
+
+
+.welcome-card {
+  width: min(1200px, 92vw);
+
+  text-align: center;
+
+  padding:
+    clamp(30px, 4vw, 60px)
+    clamp(28px, 5vw, 75px);
+
+  border-radius: 34px;
+
+  background:
+    rgba(2, 20, 45, 0.46);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.16);
+
+  box-shadow:
+    0 28px 80px
+    rgba(0, 0, 0, 0.32);
+
+  backdrop-filter:
+    blur(10px);
+}
+
+
+/* LOGO */
+
+.top-logo {
+  width:
+    clamp(
+      120px,
+      12vw,
+      190px
+    );
+
+  height: auto;
+
+  margin-bottom: 15px;
+
+  background: transparent;
+
+  filter:
+    drop-shadow(
+      0 10px 20px
+      rgba(0, 0, 0, 0.22)
+    );
+
+  animation:
+    logoFloat
+    7s
+    ease-in-out
+    infinite;
+}
+
+
+/* DATO */
+
+.date {
+  margin:
+    5px 0
+    20px;
+
+  font-size:
+    clamp(
+      24px,
+      2vw,
+      36px
+    );
+
+  font-weight: 700;
+
+  color: #78d8ff;
+}
+
+
+/* HOVEDOVERSKRIFT */
+
+h1 {
+  margin: 0;
+
+  font-size:
+    clamp(
+      48px,
+      5.5vw,
+      94px
+    );
+
+  line-height: 1.08;
+
+  font-weight: 800;
+
+  text-shadow:
+    0 8px 28px
+    rgba(0, 0, 0, 0.34);
+}
+
+
+h1 span {
+  display: block;
+
+  margin-top: 8px;
+}
+
+
+/* DEKORLINJE */
+
+.line {
+  width:
+    min(
+      360px,
+      50vw
+    );
+
+  height: 3px;
+
+  margin:
+    34px auto
+    28px;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #79ddff,
+      #ffffff,
+      #79ddff,
+      transparent
+    );
+
+  box-shadow:
+    0 0 20px
+    rgba(87, 210, 255, 0.68);
+
+  animation:
+    lineGlow
+    3s
+    ease-in-out
+    infinite;
+}
+
+
+/* MELDING */
+
+.message {
+  margin:
+    0 auto
+    30px;
+
+  max-width: 900px;
+
+  font-size:
+    clamp(
+      22px,
+      1.9vw,
+      32px
+    );
+
+  line-height: 1.4;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.86
+    );
+}
+
+
+/* NYTT NAVN */
+
+.new-name {
+  margin-top: 25px;
+}
+
+
+.label {
+  margin: 0;
+
+  font-size:
+    clamp(
+      24px,
+      2vw,
+      34px
+    );
+
+  font-weight: 700;
+
+  color: #78d8ff;
+}
+
+
+.name {
+  margin:
+    10px auto
+    0;
+
+  max-width: 1000px;
+
+  font-size:
+    clamp(
+      28px,
+      2.6vw,
+      44px
+    );
+
+  line-height: 1.25;
+
+  font-weight: 800;
+}
+
+
+/* BAKGRUNN */
+
+.background {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+
+.glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(70px);
+
+  opacity: 0.50;
+}
+
+
+.glow-1 {
+  width: 520px;
+  height: 520px;
+
+  top: -150px;
+  left: -120px;
+
+  background: #22c8ff;
+
+  animation:
+    floatOne
+    12s
+    ease-in-out
+    infinite alternate;
+}
+
+
+.glow-2 {
+  width: 650px;
+  height: 650px;
+
+  right: -200px;
+  bottom: -220px;
+
+  background: #0874ff;
+
+  animation:
+    floatTwo
+    14s
+    ease-in-out
+    infinite alternate;
+}
+
+
+/* BØLGER */
+
+.wave {
+  position: absolute;
+
+  left: -8%;
+
+  width: 116%;
+  height: 330px;
+
+  border-radius: 50%;
+
+  border:
+    3px solid
+    rgba(103, 220, 255, 0.42);
+}
+
+
+.wave-1 {
+  bottom: -150px;
+
+  transform:
+    rotate(-4deg);
+
+  animation:
+    waveMove1
+    10s
+    ease-in-out
+    infinite alternate;
+}
+
+
+.wave-2 {
+  bottom: -95px;
+
+  opacity: 0.60;
+
+  transform:
+    rotate(3deg);
+
+  animation:
+    waveMove2
+    12s
+    ease-in-out
+    infinite alternate;
+}
+
+
+/* ANIMASJONER */
+
+@keyframes logoFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-5px);
+  }
+
+}
+
+
+@keyframes lineGlow {
+
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+}
+
+
+@keyframes floatOne {
+
+  from {
+    transform:
+      translate(0, 0);
+  }
+
+  to {
+    transform:
+      translate(120px, 80px);
+  }
+
+}
+
+
+@keyframes floatTwo {
+
+  from {
+    transform:
+      translate(0, 0);
+  }
+
+  to {
+    transform:
+      translate(-120px, -75px);
+  }
+
+}
+
+
+@keyframes waveMove1 {
+
+  from {
+    transform:
+      rotate(-4deg)
+      translateX(-20px);
+  }
+
+  to {
+    transform:
+      rotate(-1deg)
+      translateX(25px);
+  }
+
+}
+
+
+@keyframes waveMove2 {
+
+  from {
+    transform:
+      rotate(3deg)
+      translateX(25px);
+  }
+
+  to {
+    transform:
+      rotate(6deg)
+      translateX(-25px);
+  }
+
+}
+
+
+/* =========================
+   EKSTRA ANIMASJONER
+========================= */
+
+/* HOVEDTEKST PULSERER SVAKT */
+
+h1 {
+  animation: titlePulse 4s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%,
+  100% {
+    text-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.35),
+      0 0 10px rgba(80, 200, 255, 0.15);
+  }
+
+  50% {
+    text-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.35),
+      0 0 30px rgba(80, 200, 255, 0.50);
+  }
+}
+
+
+/* LOGO */
+
+.top-logo {
+  animation:
+    logoFloat 6s ease-in-out infinite,
+    logoGlow 4s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%,
+  100% {
+    filter:
+      drop-shadow(
+        0 8px 18px
+        rgba(0, 0, 0, 0.25)
+      );
+  }
+
+  50% {
+    filter:
+      drop-shadow(
+        0 8px 25px
+        rgba(77, 205, 255, 0.65)
+      );
+  }
+}
+
+
+/* BEVEGELIGE LYSSTRIPER */
+
+.light-streaks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.light-streaks span {
+  position: absolute;
+
+  width: 70%;
+  height: 8px;
+
+  left: -80%;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(125, 225, 255, 0.8),
+      transparent
+    );
+
+  filter: blur(3px);
+
+  animation:
+    streakMove 9s linear infinite;
+}
+
+.light-streaks span:nth-child(1) {
+  top: 25%;
+}
+
+.light-streaks span:nth-child(2) {
+  top: 55%;
+  animation-delay: 3s;
+}
+
+.light-streaks span:nth-child(3) {
+  top: 78%;
+  animation-delay: 6s;
+}
+
+@keyframes streakMove {
+  from {
+    left: -80%;
+  }
+
+  to {
+    left: 120%;
+  }
+}
+
+
+/* PARTIKLER */
+
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.particles span {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  box-shadow:
+    0 0 12px rgba(100, 220, 255, 0.8);
+
+  animation:
+    particleMove 12s linear infinite;
+}
+
+.particles span:nth-child(1) {
+  left: 10%;
+  top: 95%;
+}
+
+.particles span:nth-child(2) {
+  left: 25%;
+  top: 90%;
+  animation-delay: 2s;
+}
+
+.particles span:nth-child(3) {
+  left: 45%;
+  top: 96%;
+  animation-delay: 4s;
+}
+
+.particles span:nth-child(4) {
+  left: 65%;
+  top: 92%;
+  animation-delay: 1s;
+}
+
+.particles span:nth-child(5) {
+  left: 80%;
+  top: 96%;
+  animation-delay: 5s;
+}
+
+.particles span:nth-child(6) {
+  left: 92%;
+  top: 90%;
+  animation-delay: 3s;
+}
+
+@keyframes particleMove {
+  from {
+    transform:
+      translateY(100px)
+      scale(0.7);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    transform:
+      translateY(-1100px)
+      scale(1.2);
+
+    opacity: 0;
+  }
+}
